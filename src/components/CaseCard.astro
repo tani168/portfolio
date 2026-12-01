@@ -1,0 +1,103 @@
+---
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+
+interface Props {
+  number: string;
+  kind: string;
+  title: string;
+  summary: string;
+  href: string;
+  image: ImageMetadata;
+  /** The Figma frame crops this cover slightly (zoomed in, nudged up). */
+  zoomed?: boolean;
+}
+const { number, kind, title, summary, href, image, zoomed = false } = Astro.props;
+---
+
+<article class="card">
+  <div class:list={['card__media', { 'card__media--zoomed': zoomed }]}>
+    <Image
+      src={image}
+      alt=""
+      widths={[420, 640, 828]}
+      sizes="(min-width: 900px) 33vw, 100vw"
+      loading="eager"
+    />
+  </div>
+  <p class="card__meta">
+    <span class="card__num">№ {number}</span>
+    <span class="card__kind">{kind}</span>
+  </p>
+  <h3 class="card__title">
+    <a href={href}>{title}</a>
+  </h3>
+  <p class="card__summary">{summary}</p>
+</article>
+
+<style>
+  .card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    min-width: 0;
+  }
+  .card__media {
+    position: relative;
+    height: 280px;
+    border-radius: var(--radius-card);
+    overflow: hidden;
+  }
+  .card__media :global(img) {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .card__media--zoomed :global(img) {
+    inset: auto;
+    left: 0;
+    top: -4.86%;
+    height: 114.72%;
+    object-fit: fill;
+  }
+  .card__meta {
+    display: flex;
+    gap: 12px;
+    font-weight: 500;
+    font-size: 13px;
+  }
+  .card__num {
+    color: var(--accent);
+    letter-spacing: 0.04em;
+  }
+  .card__kind {
+    color: var(--muted);
+    letter-spacing: 0.06em;
+  }
+  .card__title {
+    font-family: var(--font-serif);
+    font-weight: 500;
+    font-size: 28px;
+    line-height: normal;
+  }
+  .card__title a {
+    text-decoration: none;
+  }
+  /* Whole card is clickable via the title link */
+  .card__title a::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+  }
+  .card:hover .card__title a {
+    color: var(--accent);
+  }
+  .card__summary {
+    color: var(--muted);
+    font-size: 15px;
+    line-height: 1.45;
+  }
+</style>

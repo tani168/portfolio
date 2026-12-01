@@ -1,0 +1,58 @@
+---
+import CaseCard from './CaseCard.astro';
+import ekslibris from '../assets/cases/ekslibris.png';
+import campusBookSwap from '../assets/cases/campusbookswap.png';
+import lookAtMe from '../assets/cases/look-at-me.png';
+
+// Order and copy follow docs/portfolio-plan.html: Ekslibris first.
+const cases = [
+  {
+    number: '01',
+    kind: 'MOBILE APP',
+    title: 'Ekslibris',
+    summary: 'Book club app for Ukrainian readers · design system, WCAG AA',
+    href: '/work/ekslibris',
+    image: ekslibris,
+  },
+  {
+    number: '02',
+    kind: 'WEB SERVICE',
+    title: 'CampusBookSwap',
+    summary: 'Textbook exchange for students in Prague · research, user flow',
+    href: '/work/campusbookswap',
+    image: campusBookSwap,
+    zoomed: true,
+  },
+  {
+    number: '03',
+    kind: 'WEBSITE REDESIGN',
+    title: 'Look at Me',
+    summary: 'Hair salon website · services, prices, online booking',
+    href: '/work/look-at-me',
+    image: lookAtMe,
+  },
+];
+---
+
+<section id="work" class="work container" aria-label="Selected work">
+  {cases.map((c) => <CaseCard {...c} />)}
+</section>
+
+<style>
+  .work {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 40px;
+    padding-top: 8px;
+    padding-bottom: 56px;
+    scroll-margin-top: 16px;
+  }
+  @media (min-width: 900px) {
+    .work {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      align-items: start;
+      gap: 24px;
+      padding-bottom: 96px;
+    }
+  }
+</style>
