@@ -15,7 +15,7 @@ The plan the site follows lives in [`docs/portfolio-plan.html`](docs/portfolio-p
 ## Status
 
 - Implemented: first screen (nav, hero, three case cards) from the Figma concept, desktop and mobile.
-- Placeholders to replace: contact e-mail in `src/config.ts`; links to `/about`, `/contact`, `/cv.pdf` and `/work/*` point to pages that do not exist yet.
+- Placeholders: links to `/about`, `/contact`, `/cv.pdf` and `/work/*` point to pages that do not exist yet.
 
 ## Deploy
 
