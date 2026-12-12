@@ -4,6 +4,9 @@
   --ink: #1d1c1a;
   --muted: #625d55;
   --accent: #9e3b26;
+  --green: #2f5d46; /* primary brand colour, from the Ekslibris cover */
+  --mustard: #d9a31b; /* hover fill (use with dark text) */
+  --mustard-text: #a87a0b; /* hover colour for text on the cream background */
   --line: #d9d1c3;
 
   --font-serif: 'Newsreader Variable', 'Newsreader', Georgia, serif;
@@ -86,7 +89,7 @@ a {
 .btn-primary {
   display: inline-flex;
   padding: 16px 28px;
-  background: var(--ink);
+  background: var(--green);
   color: var(--bg);
   border-radius: 999px;
   font-weight: 500;
@@ -94,10 +97,11 @@ a {
   line-height: normal;
   text-decoration: none;
   white-space: nowrap;
-  transition: background-color 0.15s ease;
+  transition: background-color 0.15s ease, color 0.15s ease;
 }
 .btn-primary:hover {
-  background: var(--accent);
+  background: var(--mustard);
+  color: var(--ink);
 }
 
 .btn-link {

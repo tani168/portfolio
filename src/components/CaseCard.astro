@@ -84,7 +84,10 @@ const { number, kind, title, summary, href, image, zoomed = false } = Astro.prop
     line-height: normal;
   }
   .card__title a {
+    color: var(--green);
     text-decoration: none;
+    text-underline-offset: 4px;
+    transition: color 0.15s ease;
   }
   /* Whole card is clickable via the title link */
   .card__title a::after {
@@ -92,8 +95,10 @@ const { number, kind, title, summary, href, image, zoomed = false } = Astro.prop
     position: absolute;
     inset: 0;
   }
-  .card:hover .card__title a {
-    color: var(--accent);
+  .card:hover .card__title a,
+  .card__title a:focus-visible {
+    color: var(--mustard-text);
+    text-decoration: underline;
   }
   .card__summary {
     color: var(--muted);
