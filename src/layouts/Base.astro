@@ -1,30 +1,36 @@
 ---
 import '@fontsource-variable/inter';
 import '@fontsource-variable/newsreader';
+// Newsreader has no Cyrillic: Source Serif 4 covers Ukrainian glyphs (see --font-serif).
+import '@fontsource-variable/source-serif-4';
 import '../styles/global.css';
-import { SITE } from '../config';
+import { ui, localePath, type Lang } from '../i18n';
 
 interface Props {
-  title?: string;
-  description?: string;
+  lang: Lang;
 }
-const { title = SITE.title, description = SITE.description } = Astro.props;
+const { lang } = Astro.props;
+const t = ui[lang];
+const site = Astro.site ?? Astro.url;
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang={t.htmlLang}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>{title}</title>
-    <meta name="description" content={description} />
+    <title>{t.title}</title>
+    <meta name="description" content={t.description} />
     <meta name="theme-color" content="#f6f2ea" />
-    <meta property="og:title" content={title} />
-    <meta property="og:description" content={description} />
+    <meta property="og:title" content={t.title} />
+    <meta property="og:description" content={t.description} />
     <meta property="og:type" content="website" />
+    <link rel="alternate" hreflang="en" href={localePath('en')} />
+    <link rel="alternate" hreflang="uk" href={localePath('uk')} />
+    <link rel="alternate" hreflang="x-default" href={localePath('en')} />
   </head>
   <body>
-    <a class="skip-link" href="#main">Skip to content</a>
+    <a class="skip-link" href="#main">{t.skip}</a>
     <slot />
   </body>
 </html>

@@ -3,38 +3,32 @@ import CaseCard from './CaseCard.astro';
 import ekslibris from '../assets/cases/ekslibris.png';
 import campusBookSwap from '../assets/cases/campusbookswap.png';
 import lookAtMe from '../assets/cases/look-at-me.png';
+import { ui, localePath, type Lang } from '../i18n';
 
-// Order and copy follow docs/portfolio-plan.html: Ekslibris first.
-const cases = [
-  {
-    number: '01',
-    kind: 'MOBILE APP',
-    title: 'Ekslibris',
-    summary: 'Book club app for Ukrainian readers · design system, WCAG AA',
-    href: '/work/ekslibris',
-    image: ekslibris,
-  },
-  {
-    number: '02',
-    kind: 'WEB SERVICE',
-    title: 'CampusBookSwap',
-    summary: 'Textbook exchange for students in Prague · research, user flow',
-    href: '/work/campusbookswap',
-    image: campusBookSwap,
-    zoomed: true,
-  },
-  {
-    number: '03',
-    kind: 'WEBSITE REDESIGN',
-    title: 'Look at Me',
-    summary: 'Hair salon website · services, prices, online booking',
-    href: '/work/look-at-me',
-    image: lookAtMe,
-  },
-];
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = ui[lang];
+
+// Order follows docs/portfolio-plan.html: Ekslibris first. Copy comes from src/i18n.
+const media = {
+  ekslibris: { image: ekslibris, zoomed: false },
+  campusbookswap: { image: campusBookSwap, zoomed: true },
+  'look-at-me': { image: lookAtMe, zoomed: false },
+} as const;
+
+const cases = t.cases.map((c, i) => ({
+  number: String(i + 1).padStart(2, '0'),
+  kind: c.kind,
+  title: { ekslibris: 'Ekslibris', campusbookswap: 'CampusBookSwap', 'look-at-me': 'Look at Me' }[c.slug],
+  summary: c.summary,
+  href: localePath(lang, `/work/${c.slug}`),
+  ...media[c.slug],
+}));
 ---
 
-<section id="work" class="work container" aria-label="Selected work">
+<section id="work" class="work container" aria-label={t.workLabel}>
   {cases.map((c) => <CaseCard {...c} />)}
 </section>
 

@@ -1,21 +1,31 @@
 ---
 import menuIcon from '../assets/icons/menu.svg?url';
+import { ui, localePath, type Lang } from '../i18n';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = ui[lang];
+const other = t.otherLang;
 
 const links = [
-  { href: '#work', label: 'Work' },
-  { href: '/about', label: 'About' },
-  { href: '/contact', label: 'Contact' },
+  { href: '#work', label: t.nav.work },
+  { href: localePath(lang, '/about'), label: t.nav.about },
+  { href: localePath(lang, '/contact'), label: t.nav.contact },
 ];
-const cv = { href: '/cv.pdf', label: 'CV ↓' };
+const cv = { href: '/cv.pdf', label: t.nav.cv };
+const switchHref = localePath(other.lang, '/');
 ---
 
 <header class="nav">
   <div class="container nav__bar">
-    <a class="nav__brand" href="/">Tetiana Tukash</a>
+    <a class="nav__brand" href={localePath(lang)}>{t.name}</a>
 
     <nav class="nav__links" aria-label="Main">
       {links.map((l) => <a href={l.href}>{l.label}</a>)}
       <a class="nav__cv" href={cv.href}>{cv.label}</a>
+      <a class="nav__lang" href={switchHref} hreflang={other.lang} lang={other.lang} aria-label={other.aria}>{other.label}</a>
     </nav>
 
     <button
@@ -24,7 +34,7 @@ const cv = { href: '/cv.pdf', label: 'CV ↓' };
       aria-expanded="false"
       aria-controls="mobile-menu"
     >
-      <span>Menu</span>
+      <span>{t.menu}</span>
       <img src={menuIcon} alt="" width="20" height="20" />
     </button>
   </div>
@@ -33,6 +43,7 @@ const cv = { href: '/cv.pdf', label: 'CV ↓' };
     <div class="container">
       {links.map((l) => <a href={l.href}>{l.label}</a>)}
       <a class="nav__cv" href={cv.href}>{cv.label}</a>
+      <a class="nav__lang" href={switchHref} hreflang={other.lang} lang={other.lang} aria-label={other.aria}>{other.label}</a>
     </div>
   </nav>
 </header>
@@ -70,6 +81,11 @@ const cv = { href: '/cv.pdf', label: 'CV ↓' };
   .nav__cv {
     color: var(--accent);
     font-weight: 500;
+  }
+  .nav__lang {
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    color: var(--muted);
   }
   .nav__toggle {
     display: flex;

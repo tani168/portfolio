@@ -6,10 +6,9 @@
   --accent: #9e3b26;
   --green: #2f5d46; /* primary brand colour, from the Ekslibris cover */
   --mustard: #d9a31b; /* hover fill (use with dark text) */
-  --mustard-text: #a87a0b; /* hover colour for text on the cream background */
   --line: #d9d1c3;
 
-  --font-serif: 'Newsreader Variable', 'Newsreader', Georgia, serif;
+  --font-serif: 'Newsreader Variable', 'Newsreader', 'Source Serif 4 Variable', Georgia, serif;
   --font-sans: 'Inter Variable', 'Inter', system-ui, sans-serif;
 
   --gutter: 24px;
