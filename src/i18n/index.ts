@@ -19,6 +19,8 @@ export const ui = {
       title: 'Digital products for publishers, libraries, archives and education.',
       value:
         'I turn large bodies of content into clear, accessible structures, so people find what they need quickly.',
+      background:
+        'Historian by training, with seven years in an archive and a graphic design background.',
       availability: 'Open to remote & hybrid roles and freelance projects',
       viewWork: 'View work',
       emailMe: 'Email me',
@@ -29,16 +31,19 @@ export const ui = {
         slug: 'ekslibris',
         kind: 'Mobile app',
         summary: 'Book club app for Ukrainian readers · design system, WCAG AA',
+        note: 'Course project · 2026',
       },
       {
         slug: 'campusbookswap',
         kind: 'Web service',
         summary: 'Textbook exchange for students in Prague · research, user flow',
+        note: 'Course project · 2026',
       },
       {
         slug: 'look-at-me',
         kind: 'Website redesign',
         summary: 'Hair salon website · services, prices, online booking',
+        note: 'Course project · 2026',
       },
     ],
   },
@@ -57,6 +62,8 @@ export const ui = {
       title: 'Цифрові продукти для видавництв, бібліотек, архівів та освіти.',
       value:
         'Перетворюю великі обсяги контенту на зрозумілі, доступні структури, щоб люди швидко знаходили потрібне.',
+      background:
+        'Історикиня за освітою, сім років в архіві, бекграунд у графічному дизайні.',
       availability: 'Відкрита до віддаленої та гібридної роботи й фриланс-проєктів',
       viewWork: 'Дивитися роботи',
       emailMe: 'Написати мені',
@@ -67,16 +74,19 @@ export const ui = {
         slug: 'ekslibris',
         kind: 'Мобільний застосунок',
         summary: 'Застосунок книжкового клубу для українських читачів · дизайн-система, WCAG AA',
+        note: 'Навчальний проєкт · 2026',
       },
       {
         slug: 'campusbookswap',
         kind: 'Вебсервіс',
         summary: 'Обмін підручниками для студентів у Празі · дослідження, user flow',
+        note: 'Навчальний проєкт · 2026',
       },
       {
         slug: 'look-at-me',
         kind: 'Редизайн сайту',
         summary: 'Сайт перукарні · послуги, ціни, онлайн-запис',
+        note: 'Навчальний проєкт · 2026',
       },
     ],
   },

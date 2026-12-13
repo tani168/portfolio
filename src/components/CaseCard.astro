@@ -7,12 +7,13 @@ interface Props {
   kind: string;
   title: string;
   summary: string;
+  note: string;
   href: string;
   image: ImageMetadata;
   /** The Figma frame crops this cover slightly (zoomed in, nudged up). */
   zoomed?: boolean;
 }
-const { number, kind, title, summary, href, image, zoomed = false } = Astro.props;
+const { number, kind, title, summary, note, href, image, zoomed = false } = Astro.props;
 ---
 
 <article class="card">
@@ -33,6 +34,7 @@ const { number, kind, title, summary, href, image, zoomed = false } = Astro.prop
     <a href={href}>{title}</a>
   </h3>
   <p class="card__summary">{summary}</p>
+  <p class="card__note">{note}</p>
 </article>
 
 <style>
@@ -55,6 +57,10 @@ const { number, kind, title, summary, href, image, zoomed = false } = Astro.prop
     width: 100%;
     height: 100%;
     object-fit: cover;
+    transition: transform 0.35s ease;
+  }
+  .card:hover .card__media :global(img) {
+    transform: scale(1.02);
   }
   .card__media--zoomed :global(img) {
     inset: auto;
@@ -105,5 +111,19 @@ const { number, kind, title, summary, href, image, zoomed = false } = Astro.prop
     color: var(--muted);
     font-size: 15px;
     line-height: 1.45;
+  }
+  .card__note {
+    color: var(--muted);
+    font-size: 13px;
+    margin-top: -6px;
+  }
+  /* Keyboard focus: ring around the whole (clickable) card */
+  .card:has(.card__title a:focus-visible) {
+    outline: 2px solid var(--accent);
+    outline-offset: 8px;
+    border-radius: var(--radius-card);
+  }
+  .card__title a:focus-visible {
+    outline: none;
   }
 </style>

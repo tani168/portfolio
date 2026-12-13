@@ -16,18 +16,15 @@ const h = ui[lang].hero;
   </h1>
 
   <div class="hero__intro">
-    <div class="hero__text">
-      <p class="hero__value">
-        {h.value}
-      </p>
-      <p class="hero__availability">{h.availability}</p>
-    </div>
+    <p class="hero__value">{h.value}</p>
+    <p class="hero__background">{h.background}</p>
     <div class="hero__actions">
       <a class="btn-primary" href="#work">{h.viewWork}</a>
       <a class="btn-link" href={`mailto:${SITE.email}`}>
         <span>{h.emailMe}</span><span aria-hidden="true">→</span>
       </a>
     </div>
+    <p class="hero__availability">{h.availability}</p>
   </div>
 </section>
 
@@ -60,27 +57,28 @@ const h = ui[lang].hero;
     display: flex;
     flex-direction: column;
     align-items: flex-start;
-    gap: 20px;
-    width: 100%;
-  }
-  .hero__text {
-    display: flex;
-    flex-direction: column;
-    gap: 20px;
-    max-width: 620px;
+    gap: 16px;
+    max-width: 640px;
   }
   .hero__value {
     font-size: 17px;
     line-height: 1.5;
   }
-  .hero__availability {
+  .hero__background {
     color: var(--muted);
-    font-size: 13px;
+    font-size: 15px;
+    line-height: 1.5;
   }
   .hero__actions {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
-    gap: 24px;
+    column-gap: 24px;
+    margin-block: 4px -4px;
+  }
+  .hero__availability {
+    color: var(--muted);
+    font-size: 13px;
   }
 
   @media (min-width: 900px) {
@@ -92,24 +90,18 @@ const h = ui[lang].hero;
     .hero__eyebrow {
       font-size: 13px;
     }
-    .hero__intro {
-      flex-direction: row;
-      align-items: flex-end;
-      justify-content: space-between;
-      gap: 40px;
-    }
-    .hero__text {
-      gap: 10px;
-    }
     .hero__value {
       font-size: 20px;
       line-height: 1.45;
     }
-    .hero__availability {
-      font-size: 14px;
+    .hero__background {
+      font-size: 16px;
     }
     .hero__actions {
-      gap: 28px;
+      column-gap: 28px;
+    }
+    .hero__availability {
+      font-size: 14px;
     }
   }
 </style>

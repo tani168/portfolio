@@ -5,7 +5,7 @@
   --muted: #625d55;
   --accent: #9e3b26;
   --green: #2f5d46; /* primary brand colour, from the Ekslibris cover */
-  --mustard: #d9a31b; /* hover fill (use with dark text) */
+  --green-dark: #244a38; /* hover state of the green button */
   --line: #d9d1c3;
 
   --font-serif: 'Newsreader Variable', 'Newsreader', 'Source Serif 4 Variable', Georgia, serif;
@@ -96,11 +96,10 @@ a {
   line-height: normal;
   text-decoration: none;
   white-space: nowrap;
-  transition: background-color 0.15s ease, color 0.15s ease;
+  transition: background-color 0.15s ease;
 }
 .btn-primary:hover {
-  background: var(--mustard);
-  color: var(--ink);
+  background: var(--green-dark);
 }
 
 .btn-link {

@@ -23,6 +23,7 @@ const cases = t.cases.map((c, i) => ({
   kind: c.kind,
   title: { ekslibris: 'Ekslibris', campusbookswap: 'CampusBookSwap', 'look-at-me': 'Look at Me' }[c.slug],
   summary: c.summary,
+  note: c.note,
   href: localePath(lang, `/work/${c.slug}`),
   ...media[c.slug],
 }));
