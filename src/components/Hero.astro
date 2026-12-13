@@ -53,6 +53,11 @@ const h = ui[lang].hero;
     max-width: 1120px;
     text-wrap: balance;
   }
+  /* Cyrillic runs wider than Latin, so the Ukrainian headline is set smaller. */
+  :global(html[lang='uk']) .hero__title {
+    font-size: clamp(32px, 3.9vw, 56px);
+    line-height: 1.1;
+  }
   .hero__intro {
     display: flex;
     flex-direction: column;
