@@ -64,6 +64,7 @@ const h = ui[lang].hero;
     align-items: flex-start;
     gap: 16px;
     max-width: 640px;
+    margin-top: 12px; /* air between the headline and the text below it */
   }
   .hero__value {
     font-size: 17px;
@@ -79,7 +80,7 @@ const h = ui[lang].hero;
     flex-wrap: wrap;
     align-items: center;
     column-gap: 24px;
-    margin-block: 4px -4px;
+    margin-block: 20px 8px; /* room above and below the buttons */
   }
   .hero__availability {
     color: var(--muted);
@@ -102,8 +103,12 @@ const h = ui[lang].hero;
     .hero__background {
       font-size: 16px;
     }
+    .hero__intro {
+      margin-top: 20px;
+    }
     .hero__actions {
       column-gap: 28px;
+      margin-block: 28px 12px;
     }
     .hero__availability {
       font-size: 14px;
