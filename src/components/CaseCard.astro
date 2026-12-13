@@ -112,10 +112,12 @@ const { number, kind, title, summary, note, href, image, zoomed = false } = Astr
     font-size: 15px;
     line-height: 1.45;
   }
+  /* Pinned to the bottom of the card, so the note sits on one line across the row */
   .card__note {
     color: var(--muted);
     font-size: 13px;
-    margin-top: -6px;
+    margin-top: auto;
+    padding-top: 6px;
   }
   /* Keyboard focus: ring around the whole (clickable) card */
   .card:has(.card__title a:focus-visible) {
