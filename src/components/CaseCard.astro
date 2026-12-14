@@ -72,11 +72,17 @@ const { number, kind, title, summary, note, href, image, zoomed = false } = Astr
   .card__meta {
     display: flex;
     gap: 12px;
-    margin-top: -9px; /* mobile: image -> label row: 5px in total with the card gap */
-    line-height: 1.2;
     margin-bottom: 2px; /* label row -> title: 16px in total with the card gap */
     font-weight: 500;
-    font-size: 11px; /* mobile; 13px on desktop */
+    font-size: 13px;
+  }
+  /* Mobile, first card only: smaller label row pulled up under the image */
+  @media (max-width: 899px) {
+    .card:first-child .card__meta {
+      margin-top: -9px;
+      line-height: 1.2;
+      font-size: 11px;
+    }
   }
   .card__num {
     color: var(--accent);
@@ -130,11 +136,6 @@ const { number, kind, title, summary, note, href, image, zoomed = false } = Astr
       grid-row: span 5;
       grid-template-rows: subgrid;
       row-gap: 14px;
-    }
-    .card__meta {
-      margin-top: 0;
-      font-size: 13px;
-      line-height: 1.5;
     }
   }
   /* Keyboard focus: ring around the whole (clickable) card */
