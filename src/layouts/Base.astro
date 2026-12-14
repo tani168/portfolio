@@ -21,6 +21,9 @@ const site = Astro.site ?? Astro.url;
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{t.title}</title>
     <meta name="description" content={t.description} />
+    <!-- Light only: opts the site out of browsers' automatic/forced dark mode -->
+    <meta name="color-scheme" content="only light" />
+    <meta name="supported-color-schemes" content="light" />
     <meta name="theme-color" content="#f6f2ea" />
     <meta property="og:title" content={t.title} />
     <meta property="og:description" content={t.description} />

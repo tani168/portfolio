@@ -1,5 +1,6 @@
 /* Design tokens taken from the Figma first-screen concept */
 :root {
+  color-scheme: only light;
   --bg: #f6f2ea;
   --ink: #1d1c1a;
   --muted: #625d55;
