@@ -21,6 +21,26 @@
   }
 }
 
+/* The site is light only. Declaring a dark-scheme rule that keeps the light palette tells
+   Android browsers (Chrome, Samsung Internet) that the page handles dark mode itself,
+   so they must not force-darken it. */
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: only light;
+    --bg: #f6f2ea;
+    --ink: #1d1c1a;
+    --muted: #625d55;
+    --accent: #9e3b26;
+    --green: #2f5d46;
+    --line: #d9d1c3;
+  }
+  html,
+  body {
+    background: #f6f2ea;
+    color: #1d1c1a;
+  }
+}
+
 *,
 *::before,
 *::after {
