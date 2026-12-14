@@ -66,13 +66,15 @@ const h = ui[lang].hero;
     max-width: 640px;
     margin-top: -8px; /* pull the text closer to the headline */
   }
+  /* Mobile: lighter, smaller intro and a smaller background line so the two do not blend */
   .hero__value {
-    font-size: 16px;
+    font-size: 15px;
+    font-weight: 300;
     line-height: 1.5;
   }
   .hero__background {
     color: var(--muted);
-    font-size: 15px;
+    font-size: 13px;
     line-height: 1.5;
   }
   .hero__actions {
@@ -101,6 +103,7 @@ const h = ui[lang].hero;
     }
     .hero__value {
       font-size: 18px;
+      font-weight: 400;
       line-height: 1.45;
     }
     .hero__background {
