@@ -72,6 +72,7 @@ const { number, kind, title, summary, note, href, image, zoomed = false } = Astr
   .card__meta {
     display: flex;
     gap: 12px;
+    margin-bottom: 8px; /* mobile: more air between the label row and the title */
     font-weight: 500;
     font-size: 13px;
   }
@@ -112,12 +113,17 @@ const { number, kind, title, summary, note, href, image, zoomed = false } = Astr
     font-size: 15px;
     line-height: 1.45;
   }
-  /* Pinned to the bottom of the card, so the note sits on one line across the row */
   .card__note {
     color: var(--muted);
     font-size: 13px;
-    margin-top: auto;
-    padding-top: 6px;
+    margin-top: -8px; /* mobile: sit close under the description */
+  }
+  @media (min-width: 900px) {
+    /* Desktop: pinned to the bottom so the note is on one line across the row */
+    .card__note {
+      margin-top: auto;
+      padding-top: 6px;
+    }
   }
   /* Keyboard focus: ring around the whole (clickable) card */
   .card:has(.card__title a:focus-visible) {
