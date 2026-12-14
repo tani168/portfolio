@@ -72,7 +72,7 @@ const { number, kind, title, summary, note, href, image, zoomed = false } = Astr
   .card__meta {
     display: flex;
     gap: 12px;
-    margin-bottom: 8px; /* mobile: more air between the label row and the title */
+    margin-bottom: 2px; /* label row -> title: 16px in total with the card gap */
     font-weight: 500;
     font-size: 13px;
   }
@@ -109,6 +109,7 @@ const { number, kind, title, summary, note, href, image, zoomed = false } = Astr
     text-decoration: underline;
   }
   .card__summary {
+    margin-top: -6px; /* title -> description: 8px in total with the card gap */
     color: var(--muted);
     font-size: 15px;
     line-height: 1.45;
