@@ -81,7 +81,10 @@ const h = ui[lang].hero;
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    column-gap: 24px;
+    justify-content: center; /* mobile: buttons centred */
+    align-self: stretch;
+    column-gap: 32px;
+    row-gap: 4px;
     margin-block: 8px; /* equal room above and below: buttons sit midway between the text blocks */
   }
   .hero__availability {
@@ -110,6 +113,8 @@ const h = ui[lang].hero;
       font-size: 16px;
     }
     .hero__actions {
+      justify-content: flex-start;
+      align-self: auto;
       column-gap: 28px;
       margin-block: 12px;
     }
