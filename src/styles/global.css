@@ -6,6 +6,7 @@
   --muted: #625d55;
   --accent: #9e3b26;
   --green: #2f5d46; /* primary brand colour, from the Ekslibris cover */
+  --green-text: #2f5d46; /* green used for text */
   --btn-bg: #2f5d46;
   --btn-bg-hover: #9e3b26;
   --btn-text: #f6f2ea;
@@ -33,6 +34,7 @@
     --muted: #a9a399;
     --accent: #e5876d;
     --line: #343432;
+    --green-text: #7fc29c;
     --btn-bg: #3d7a5d;
   }
   .nav__toggle img {
