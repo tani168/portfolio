@@ -1,31 +1,84 @@
-/* Design tokens taken from the Figma first-screen concept */
+/* ==========================================================================
+   Design tokens
+   Layers: palette (raw values) -> semantic colours (what a colour is FOR)
+   -> type, spacing and radius scales. Components should only use tokens.
+   ========================================================================== */
 :root {
   color-scheme: light dark;
-  --bg: #f6f2ea;
-  --ink: #1d1c1a;
-  --muted: #625d55;
-  --accent: #9e3b26;
-  --green: #2f5d46; /* primary brand colour, from the Ekslibris cover */
-  --green-text: #2f5d46; /* green used for text */
-  --btn-bg: #2f5d46;
-  --btn-bg-hover: #9e3b26;
-  --btn-text: #f6f2ea;
-  --line: #d9d1c3;
 
+  /* Palette */
+  --cream: #f6f2ea;
+  --charcoal: #1d1c1a;
+  --stone: #625d55;
+  --terracotta: #9e3b26;
+  --forest: #2f5d46;
+  --sand: #d9d1c3;
+
+  /* Semantic colours (light theme) */
+  --bg: var(--cream);
+  --ink: var(--charcoal);
+  --muted: var(--stone);
+  --accent: var(--terracotta);
+  --line: var(--sand);
+  --btn-bg: var(--forest);
+  --btn-bg-hover: var(--terracotta);
+  --btn-text: var(--cream);
+
+  /* Fonts and weights */
   --font-serif: 'Newsreader Variable', 'Newsreader', 'Source Serif 4 Variable', Georgia, serif;
   --font-sans: 'Inter Variable', 'Inter', system-ui, sans-serif;
+  --weight-light: 300;
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
 
-  --gutter: 24px;
+  /* Type scale */
+  --text-2xs: 11px;
+  --text-xs: 12px;
+  --text-sm: 13px;
+  --text-md: 15px;
+  --text-base: 16px;
+  --text-lg: 18px;
+  --text-xl: 20px;
+  --text-2xl: 22px;
+  --text-title: 28px; /* case card titles */
+  --text-display: clamp(38px, 4.7vw, 68px); /* H1, English */
+  --text-display-uk: clamp(32px, 3.9vw, 56px); /* H1, Ukrainian (Cyrillic runs wider) */
+
+  /* Spacing scale: the number is the pixel value */
+  --sp-4: 4px;
+  --sp-6: 6px;
+  --sp-8: 8px;
+  --sp-12: 12px;
+  --sp-14: 14px;
+  --sp-16: 16px;
+  --sp-20: 20px;
+  --sp-24: 24px;
+  --sp-28: 28px;
+  --sp-32: 32px;
+  --sp-36: 36px;
+  --sp-40: 40px;
+  --sp-56: 56px;
+  --sp-80: 80px;
+  --sp-96: 96px;
+
+  /* Layout */
+  --gutter: var(--sp-24);
+
+  /* Radius */
   --radius-card: 10px;
+  --radius-pill: 999px;
+  --radius-focus: 2px;
 }
 
 @media (min-width: 900px) {
   :root {
-    --gutter: 80px;
+    --gutter: var(--sp-80);
   }
 }
 
-/* Dark theme: neutral near-black, warm off-white text, lighter terracotta accent. */
+/* Dark theme: neutral near-black, warm off-white text, lighter terracotta accent.
+   (--btn-bg-hover stays terracotta and --btn-text stays cream on purpose.) */
 @media (prefers-color-scheme: dark) {
   :root {
     color-scheme: dark;
@@ -34,11 +87,7 @@
     --muted: #a9a399;
     --accent: #e5876d;
     --line: #343432;
-    --green-text: #7fc29c;
     --btn-bg: #3d7a5d;
-  }
-  .nav__toggle img {
-    filter: invert(1); /* menu icon is a dark SVG */
   }
 }
 
@@ -58,7 +107,7 @@ body {
   background: var(--bg);
   color: var(--ink);
   font-family: var(--font-sans);
-  font-size: 16px;
+  font-size: var(--text-base);
   line-height: 1.5;
   -webkit-font-smoothing: antialiased;
 }
@@ -82,7 +131,7 @@ a {
 :focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 3px;
-  border-radius: 2px;
+  border-radius: var(--radius-focus);
 }
 
 .skip-link {
@@ -91,12 +140,12 @@ a {
   top: -100px;
   background: var(--ink);
   color: var(--bg);
-  padding: 10px 16px;
-  border-radius: 999px;
+  padding: var(--sp-12) var(--sp-16);
+  border-radius: var(--radius-pill);
   z-index: 10;
 }
 .skip-link:focus {
-  top: 12px;
+  top: var(--sp-12);
 }
 
 .container {
@@ -108,12 +157,12 @@ a {
 /* Buttons (Figma: Button / Primary, Button / Link) */
 .btn-primary {
   display: inline-flex;
-  padding: 16px 28px;
+  padding: var(--sp-16) var(--sp-28);
   background: var(--btn-bg);
   color: var(--btn-text);
-  border-radius: 999px;
-  font-weight: 500;
-  font-size: 16px;
+  border-radius: var(--radius-pill);
+  font-weight: var(--weight-medium);
+  font-size: var(--text-base);
   line-height: normal;
   text-decoration: none;
   white-space: nowrap;
@@ -125,10 +174,10 @@ a {
 
 .btn-link {
   display: inline-flex;
-  gap: 8px;
-  padding-block: 16px;
-  font-weight: 500;
-  font-size: 16px;
+  gap: var(--sp-8);
+  padding-block: var(--sp-16);
+  font-weight: var(--weight-medium);
+  font-size: var(--text-base);
   line-height: normal;
   text-decoration: none;
   white-space: nowrap;

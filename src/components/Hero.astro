@@ -29,53 +29,54 @@ const h = ui[lang].hero;
 </section>
 
 <style>
+  /* Vertical rhythm is set with explicit margin-top values (no negative margins):
+     eyebrow -> title -> intro -> background -> buttons -> availability. */
   .hero {
     display: flex;
     flex-direction: column;
     align-items: flex-start;
-    gap: 20px;
-    padding-top: 32px;
-    padding-bottom: 24px;
+    padding-top: var(--sp-32);
+    padding-bottom: var(--sp-24);
   }
   .hero__eyebrow {
     text-transform: uppercase;
     color: var(--accent);
-    font-weight: 500;
-    font-size: 12px;
+    font-weight: var(--weight-medium);
+    font-size: var(--text-xs);
     letter-spacing: 0.08em;
   }
   .hero__title {
+    margin-top: var(--sp-20);
     font-family: var(--font-serif);
-    font-weight: 400;
-    font-size: clamp(38px, 4.7vw, 68px);
+    font-weight: var(--weight-regular);
+    font-size: var(--text-display);
     line-height: 1.06;
     letter-spacing: -0.015em;
     max-width: 1120px;
     text-wrap: balance;
   }
-  /* Cyrillic runs wider than Latin, so the Ukrainian headline is set smaller. */
   :global(html[lang='uk']) .hero__title {
-    font-size: clamp(32px, 3.9vw, 56px);
+    font-size: var(--text-display-uk);
     line-height: 1.1;
   }
   .hero__intro {
     display: flex;
     flex-direction: column;
     align-items: flex-start;
-    gap: 16px;
     max-width: 640px;
-    margin-top: -8px; /* pull the text closer to the headline */
+    margin-top: var(--sp-12);
   }
   /* Mobile: lighter, smaller intro and a smaller background line so the two do not blend */
   .hero__value {
-    color: var(--muted); /* mobile only: same grey as the line below */
-    font-size: 15px;
-    font-weight: 300;
+    color: var(--muted);
+    font-size: var(--text-md);
+    font-weight: var(--weight-light);
     line-height: 1.5;
   }
   .hero__background {
-    color: var(--accent); /* mobile: brown */
-    font-size: 12px;
+    margin-top: var(--sp-16);
+    color: var(--accent);
+    font-size: var(--text-xs);
     line-height: 1.5;
   }
   .hero__actions {
@@ -84,46 +85,48 @@ const h = ui[lang].hero;
     align-items: center;
     justify-content: center; /* mobile: buttons centred */
     align-self: stretch;
-    column-gap: 32px;
-    row-gap: 4px;
-    margin-block: 8px; /* equal room above and below: buttons sit midway between the text blocks */
+    column-gap: var(--sp-32);
+    row-gap: var(--sp-4);
+    margin-top: var(--sp-24);
   }
   .hero__availability {
+    margin-top: var(--sp-24);
     color: var(--muted);
-    font-size: 13px;
+    font-size: var(--text-sm);
   }
 
   @media (min-width: 900px) {
     .hero {
-      gap: 28px;
-      padding-top: 56px;
-      padding-bottom: 40px;
+      padding-top: var(--sp-56);
+      padding-bottom: var(--sp-40);
     }
     .hero__eyebrow {
-      font-size: 13px;
+      font-size: var(--text-sm);
+    }
+    .hero__title {
+      margin-top: var(--sp-28);
     }
     .hero__intro {
-      margin-top: -12px;
+      margin-top: var(--sp-16);
     }
     .hero__value {
       color: var(--ink);
-      font-size: 18px;
-      font-weight: 400;
+      font-size: var(--text-lg);
+      font-weight: var(--weight-regular);
       line-height: 1.45;
     }
     .hero__background {
-      color: var(--muted); /* desktop: grey */
-      font-size: 12px;
-      margin-top: -8px; /* closer to the intro text above */
+      margin-top: var(--sp-8);
+      color: var(--muted);
     }
     .hero__actions {
       justify-content: flex-start;
       align-self: auto;
-      column-gap: 28px;
-      margin-block: 12px;
+      column-gap: var(--sp-28);
+      margin-top: var(--sp-28);
     }
     .hero__availability {
-      font-size: 14px;
+      margin-top: var(--sp-28);
     }
   }
 </style>

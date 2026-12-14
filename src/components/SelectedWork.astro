@@ -37,18 +37,18 @@ const cases = t.cases.map((c, i) => ({
   .work {
     display: grid;
     grid-template-columns: 1fr;
-    gap: 40px;
-    padding-top: 8px;
-    padding-bottom: 56px;
-    scroll-margin-top: 16px;
+    gap: var(--sp-40);
+    padding-top: var(--sp-8);
+    padding-bottom: var(--sp-56);
+    scroll-margin-top: var(--sp-16);
   }
   @media (min-width: 900px) {
     .work {
       grid-template-columns: repeat(3, minmax(0, 1fr));
       align-items: stretch;
-      column-gap: 24px;
-      row-gap: 14px; /* five shared rows per card row */
-      padding-bottom: 96px;
+      column-gap: var(--sp-24);
+      row-gap: 0; /* spacing inside a card comes from the card's own margins */
+      padding-bottom: var(--sp-96);
     }
   }
 </style>

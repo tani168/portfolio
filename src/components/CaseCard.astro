@@ -38,11 +38,12 @@ const { number, kind, title, summary, note, href, image, zoomed = false } = Astr
 </article>
 
 <style>
+  /* Rhythm inside a card is set with explicit margin-top values:
+     image -> label 14, label -> title 16, title -> description 8, description -> note 6. */
   .card {
     position: relative;
     display: flex;
     flex-direction: column;
-    gap: 14px;
     min-width: 0;
   }
   .card__media {
@@ -71,21 +72,16 @@ const { number, kind, title, summary, note, href, image, zoomed = false } = Astr
   }
   .card__meta {
     display: flex;
-    gap: 12px;
-    margin-bottom: 2px; /* label row -> title: 16px in total with the card gap */
-    font-weight: 500;
-    font-size: 13px;
+    gap: var(--sp-12);
+    margin-top: var(--sp-14);
+    font-weight: var(--weight-medium);
+    font-size: var(--text-2xs);
   }
-  /* Mobile: smaller label rows pulled up under the image */
+  /* Mobile: the first card's label row sits tighter under its image */
   @media (max-width: 899px) {
     .card:first-child .card__meta {
-      margin-top: -9px;
+      margin-top: var(--sp-6);
       line-height: 1.2;
-      font-size: 11px;
-    }
-    .card:not(:first-child) .card__meta {
-      margin-top: 0; /* 14px from the image (the card gap) */
-      font-size: 11px;
     }
   }
   .card__num {
@@ -98,9 +94,10 @@ const { number, kind, title, summary, note, href, image, zoomed = false } = Astr
     letter-spacing: 0.06em;
   }
   .card__title {
+    margin-top: var(--sp-16);
     font-family: var(--font-serif);
-    font-weight: 500;
-    font-size: 28px;
+    font-weight: var(--weight-medium);
+    font-size: var(--text-title);
     line-height: normal;
   }
   .card__title a {
@@ -121,15 +118,15 @@ const { number, kind, title, summary, note, href, image, zoomed = false } = Astr
     text-decoration: underline;
   }
   .card__summary {
-    margin-top: -6px; /* title -> description: 8px in total with the card gap */
+    margin-top: var(--sp-8);
     color: var(--muted);
-    font-size: 15px;
+    font-size: var(--text-md);
     line-height: 1.45;
   }
   .card__note {
+    margin-top: var(--sp-6);
     color: var(--muted);
-    font-size: 13px;
-    margin-top: -8px; /* mobile: sit close under the description */
+    font-size: var(--text-sm);
   }
   @media (min-width: 900px) {
     /* Desktop: cards share five row tracks with their neighbours (subgrid), so the
@@ -139,13 +136,15 @@ const { number, kind, title, summary, note, href, image, zoomed = false } = Astr
       display: grid;
       grid-row: span 5;
       grid-template-rows: subgrid;
-      row-gap: 14px;
+    }
+    .card__meta {
+      font-size: var(--text-sm);
     }
   }
   /* Keyboard focus: ring around the whole (clickable) card */
   .card:has(.card__title a:focus-visible) {
     outline: 2px solid var(--accent);
-    outline-offset: 8px;
+    outline-offset: var(--sp-8);
     border-radius: var(--radius-card);
   }
   .card__title a:focus-visible {

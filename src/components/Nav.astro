@@ -35,7 +35,7 @@ const switchHref = localePath(other.lang, '/');
       aria-controls="mobile-menu"
     >
       <span>{t.menu}</span>
-      <img src={menuIcon} alt="" width="20" height="20" />
+      <span class="nav__icon" style={`--icon: url("${menuIcon}")`} aria-hidden="true"></span>
     </button>
   </div>
 
@@ -56,19 +56,19 @@ const switchHref = localePath(other.lang, '/');
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding-block: 20px;
+    padding-block: var(--sp-20);
   }
   .nav__brand {
     font-family: var(--font-serif);
-    font-weight: 600;
-    font-size: 20px;
+    font-weight: var(--weight-semibold);
+    font-size: var(--text-xl);
     text-decoration: none;
     white-space: nowrap;
   }
   .nav__links {
     display: none;
-    gap: 36px;
-    font-size: 15px;
+    gap: var(--sp-36);
+    font-size: var(--text-md);
   }
   .nav__links a,
   .nav__panel a {
@@ -80,41 +80,49 @@ const switchHref = localePath(other.lang, '/');
   }
   .nav__cv {
     color: var(--accent);
-    font-weight: 500;
+    font-weight: var(--weight-medium);
   }
   .nav__lang {
-    font-weight: 500;
+    font-weight: var(--weight-medium);
     letter-spacing: 0.04em;
     color: var(--muted);
   }
   .nav__toggle {
     display: flex;
     align-items: center;
-    gap: 8px;
+    gap: var(--sp-8);
     padding: 0;
     background: none;
     border: 0;
-    font: 500 15px/normal var(--font-sans);
+    font: var(--weight-medium) var(--text-md) / normal var(--font-sans);
     color: var(--ink);
     cursor: pointer;
+  }
+  /* The icon is a mask, so it takes the text colour in any theme. */
+  .nav__icon {
+    width: 20px;
+    height: 20px;
+    background: currentColor;
+    -webkit-mask: var(--icon) no-repeat center / contain;
+    mask: var(--icon) no-repeat center / contain;
   }
   .nav__panel .container {
     display: flex;
     flex-direction: column;
-    padding-bottom: 12px;
+    padding-bottom: var(--sp-12);
   }
   .nav__panel a {
-    padding-block: 12px;
-    font-size: 17px;
+    padding-block: var(--sp-12);
+    font-size: var(--text-base);
     border-top: 1px solid var(--line);
   }
 
   @media (min-width: 900px) {
     .nav__bar {
-      padding-block: 28px;
+      padding-block: var(--sp-28);
     }
     .nav__brand {
-      font-size: 22px;
+      font-size: var(--text-2xl);
     }
     .nav__links {
       display: flex;
