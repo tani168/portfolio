@@ -76,11 +76,15 @@ const { number, kind, title, summary, note, href, image, zoomed = false } = Astr
     font-weight: 500;
     font-size: 13px;
   }
-  /* Mobile, first card only: smaller label row pulled up under the image */
+  /* Mobile: smaller label rows pulled up under the image */
   @media (max-width: 899px) {
     .card:first-child .card__meta {
       margin-top: -9px;
       line-height: 1.2;
+      font-size: 11px;
+    }
+    .card:not(:first-child) .card__meta {
+      margin-top: -10px; /* 14px card gap -> 4px */
       font-size: 11px;
     }
   }
