@@ -46,7 +46,8 @@ const cases = t.cases.map((c, i) => ({
     .work {
       grid-template-columns: repeat(3, minmax(0, 1fr));
       align-items: stretch;
-      gap: 24px;
+      column-gap: 24px;
+      row-gap: 14px; /* five shared rows per card row */
       padding-bottom: 96px;
     }
   }

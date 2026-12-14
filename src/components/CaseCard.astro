@@ -119,10 +119,14 @@ const { number, kind, title, summary, note, href, image, zoomed = false } = Astr
     margin-top: -8px; /* mobile: sit close under the description */
   }
   @media (min-width: 900px) {
-    /* Desktop: pinned to the bottom so the note is on one line across the row */
-    .card__note {
-      margin-top: auto;
-      padding-top: 6px;
+    /* Desktop: cards share five row tracks with their neighbours (subgrid), so the
+       description row is as tall as the longest one and the note follows it directly,
+       on the same line in every card. */
+    .card {
+      display: grid;
+      grid-row: span 5;
+      grid-template-rows: subgrid;
+      row-gap: 14px;
     }
   }
   /* Keyboard focus: ring around the whole (clickable) card */
