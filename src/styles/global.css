@@ -25,7 +25,7 @@
   --btn-text: var(--cream);
 
   /* Fonts and weights */
-  --font-serif: 'Newsreader Variable', 'Newsreader', 'Source Serif 4 Variable', Georgia, serif;
+  --font-serif: 'Source Serif 4 Variable', 'Source Serif 4', Georgia, serif;
   --font-sans: 'Inter Variable', 'Inter', system-ui, sans-serif;
   --weight-light: 300;
   --weight-regular: 400;
