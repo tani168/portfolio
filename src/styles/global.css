@@ -11,6 +11,7 @@
   --charcoal: #1d1c1a;
   --stone: #625d55;
   --terracotta: #9e3b26;
+  --umber: #5e2a1d;
   --forest: #2f5d46;
   --sand: #d9d1c3;
 
@@ -21,7 +22,7 @@
   --accent: var(--terracotta);
   --line: var(--sand);
   --btn-bg: var(--forest);
-  --btn-bg-hover: var(--terracotta);
+  --btn-bg-hover: var(--umber);
   --btn-text: var(--cream);
 
   /* Fonts and weights */
@@ -78,7 +79,7 @@
 }
 
 /* Dark theme: neutral near-black, warm off-white text, lighter terracotta accent.
-   (--btn-bg-hover stays terracotta and --btn-text stays cream on purpose.) */
+   (--btn-bg-hover stays umber and --btn-text stays cream on purpose.) */
 @media (prefers-color-scheme: dark) {
   :root {
     color-scheme: dark;
